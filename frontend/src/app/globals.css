@@ -1,0 +1,209 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    &,
+    &.light-mode {
+      --background-app-rgb: 249, 250, 251;
+      --color-primary-900: 74, 109, 255;
+      --color-primary-800: 92, 124, 255;
+      --color-primary-700: 110, 138, 255;
+      --color-primary-600: 128, 153, 255;
+      --color-primary-500: 146, 167, 255;
+      --color-primary-400: 164, 182, 255;
+      --color-primary-300: 183, 197, 255;
+      --color-primary-200: 201, 211, 255;
+      --color-primary-100: 219, 226, 255;
+      --color-primary-50: 228, 233, 255;
+      --color-secondary-900: 17, 24, 39;
+      --color-secondary-800: 31, 41, 55;
+      --color-secondary-700: 55, 65, 81;
+      --color-secondary-600: 75, 85, 99;
+      --color-secondary-500: 107, 114, 128;
+      --color-secondary-400: 156, 163, 175;
+      --color-secondary-300: 209, 213, 219;
+      --color-secondary-200: 229, 231, 235;
+      --color-secondary-100: 243, 244, 246;
+      --color-secondary-50: 249, 250, 251;
+      --color-secondary-0: 255, 255, 255;
+      --color-success: 0, 192, 115;
+      --color-warning: 255, 153, 0;
+      --color-error: 255, 71, 87;
+      --color-red-500: 239, 68, 68;
+      --color-red-300: 252, 165, 165;
+      --color-main-digikala: 231, 0, 11;
+    }
+    &.dark-mode {
+      --background-app-rgb: 20, 20, 20;
+      --color-secondary-900: 249, 250, 251;
+      --color-secondary-800: 243, 244, 246;
+      --color-secondary-700: 229, 231, 235;
+      --color-secondary-600: 209, 213, 219;
+      --color-secondary-500: 156, 163, 175;
+      --color-secondary-400: 107, 114, 128;
+      --color-secondary-300: 75, 85, 99;
+      --color-secondary-200: 55, 65, 81;
+      --color-secondary-100: 31, 41, 55;
+      --color-secondary-50: 17, 24, 39;
+      --color-secondary-0: 24, 33, 47;
+      --backdrop-color: 0, 0, 0;
+      --color-main-digikala: 130, 24, 26;
+    }
+  }
+}
+@layer components {
+  .textField__input {
+    @apply w-full py-3 px-4 rounded-xl bg-gray-100 text-secondary-900 border border-gray-100 outline-none duration-200 transition-all ease-in-out hover:border-primary-300 focus:outline-none focus:border-primary-300 focus:shadow-input-focus focus:bg-white;
+  }
+  .btn {
+    @apply px-2 py-1 font-bold rounded-2xl transition-all duration-300;
+  }
+  .btn--primary {
+    @apply px-4 py-3 bg-primary-900 text-white hover:bg-primary-800 shadow-lg ;
+  }
+  .btn--red {
+    @apply px-4 py-3 bg-red-500 text-white hover:bg-red-800 shadow-sm;
+  }
+  .table__th {
+    @apply border-b-2 border-b-gray-500 font-medium p-3 pr-8 pb-3 text-right;
+  }
+  .table__td {
+    @apply border-b  border-b-gray-300 p-3 pr-8 pb-3 text-right;
+  }
+  .badge {
+    @apply whitespace-nowrap px-3 py-1 rounded-xl;
+  }
+  .badge--primary {
+    @apply bg-primary-900 text-white;
+  }
+  .badge--red {
+    @apply bg-red-500 text-white;
+  }
+  .badge--secondary {
+    @apply bg-secondary-600 text-white;
+  }
+  .badge--success {
+    @apply bg-green-600 text-white;
+  }
+  .badge--error {
+    @apply bg-rose-600 text-white;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    width: 0 !important;
+  }
+}
+
+
+/* For Webkit-based browsers (Chrome, Safari and Opera) */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none !important;
+  display: none !important;
+}
+
+
+html,
+body {
+  padding: 0;
+  margin: 0;
+  font-family:var(--font-vazir);
+  min-height: 100vh;
+  /* user-select: none; */
+  background-color: var(--color-secondary-0) !important;
+  overflow-x: hidden;
+}
+
+.spinner {
+    margin: 3.2rem auto 1.6rem;
+    width: 60px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: 8px solid rgb(var(--color-primary-900));
+    border-right-color: rgb(var(--color-primary-200));
+    animation: rotate 1s infinite linear;
+  }
+
+  .spinner-mini {
+    margin: 0 auto;
+    width: 20px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: 2px solid rgb(var(--color-primary-900));
+    border-right-color: transparent;
+    animation: rotate 1s infinite linear;
+  }
+
+  @keyframes rotate {
+    to {
+      transform: rotate(1turn);
+    }
+  }
+
+  /*Swiper Styles*/
+  .swiper-button-prev,.swiper-button-next{
+    width: 30px !important;
+    height: 30px !important;
+    border-radius: 50%;
+    -webkit-border-radius: 50%;
+    -moz-border-radius: 50%;
+    -ms-border-radius: 50%;
+    -o-border-radius: 50%;
+    background-color: white !important;
+    margin-right: 2rem;
+}
+.home-slider .swiper-button-next{
+  position: absolute !important;
+  right: 3rem !important;
+}
+  :is(.carousel, .carousel_grid, .carousel_fresh) .swiper-button-prev::after,
+  .swiper-rtl .swiper-button-next::after {
+    font-size: 15px !important;
+    color: #242424 !important;
+    background-color: white !important;
+    border-radius: 100% !important;
+    -webkit-border-radius: 100% !important;
+    -moz-border-radius: 100% !important;
+    -ms-border-radius: 100% !important;
+    -o-border-radius: 100% !important;
+    padding: 5px 10px !important;
+    font-weight: bold !important;
+    z-index: 20 !important;
+  }
+  
+  :is(.carousel, .carousel_grid, .carousel_fresh) .swiper-button-next.swiper-button-disabled,
+  .swiper-button-prev.swiper-button-disabled {
+    opacity: 0 !important;
+  }
+  
+  .slider .swiper-button-prev{
+    top: 85%;
+    right: 50px;
+  }
+  .slider .swiper-button-next{
+    top: 85%;
+    right: 100px;
+  }
+  
+  .slider .swiper-button-prev::after,
+  .swiper-rtl .swiper-button-next::after{
+    font-size: 15px !important;
+    font-weight: bold !important;
+    color: #242424 !important;
+  }
+  
+  .slider .swiper-pagination-bullet-active{
+    width: 17px !important;
+    background-color: white !important;
+    border-radius: 20px !important;
+    -webkit-border-radius: 20px !important;
+    -moz-border-radius: 20px !important;
+    -ms-border-radius: 20px !important;
+    -o-border-radius: 20px !important;
+    transition: width 0.6s !important;
+    -webkit-transition: width 0.6s !important;
+    -moz-transition: width 0.6s !important;
+    -ms-transition: width 0.6s !important;
+    -o-transition: width 0.6s !important;
+  }
+  /*Swiper Styles*/
